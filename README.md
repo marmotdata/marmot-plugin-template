@@ -4,6 +4,8 @@ A starting point for a [Marmot](https://github.com/marmotdata/marmot) community 
 
 ## Publish a plugin in five steps
 
+[Create a community plugin](https://marmotdata.io/docs/Develop/create-community-plugin) walks through these steps in full, and the [plugin manifest reference](https://marmotdata.io/docs/Develop/plugin-manifest-reference) lists every permission `marmot-plugin.yaml` can declare.
+
 1. **Create your repository from this template.** Select **Use this template**, and name the repository `marmot-plugin-<name>` in lower case, such as `marmot-plugin-snowflake`. Make it public. On the first push, the **Set up the plugin** workflow names the plugin after the repository, rewrites the module path, the manifest and the licence, and turns itself off; delete `.github/workflows/init.yml` afterwards.
 
 2. **Write discovery.** Put your connector's settings in `Config` and its discovery in `Discover` in `source.go`. Make every connection with `pluginsdk.HTTPClient(ctx)`, or `pluginsdk.Dialer(ctx)` for other protocols, so the plugin works when Marmot runs it in its sandbox.
@@ -16,6 +18,14 @@ A starting point for a [Marmot](https://github.com/marmotdata/marmot) community 
 
    The test builds the plugin and runs it over Marmot's protocol, opening its connections only where `marmot-plugin.yaml` allows, so a missing network rule fails here first.
 
+   To run it in the same sandbox Marmot uses, against a pipeline file in the format `marmot ingest` takes, use the Marmot CLI:
+
+   ```bash
+   marmot plugins dev -c pipeline.yaml --dry-run
+   ```
+
+   It builds and runs the plugin again on every change, and names the line to add to `marmot-plugin.yaml` for each connection or file it refuses.
+
 4. **Release.** Push a version tag:
 
    ```bash
@@ -23,7 +33,7 @@ A starting point for a [Marmot](https://github.com/marmotdata/marmot) community 
    git push origin v0.1.0
    ```
 
-   The release workflow builds the plugin for Linux and macOS, pushes it to GitHub Container Registry, signs it and checks it. The first time, make the package public: open it from your repository's **Packages** list, then **Package settings**, **Change visibility**.
+   The release workflow builds the plugin for Linux and macOS, pushes it to GitHub Container Registry, signs it and checks it. A failed check names a [check code](https://marmotdata.io/docs/Develop/plugin-manifest-reference#check-codes) and its fix. The first time, make the package public: open it from your repository's **Packages** list, then **Package settings**, **Change visibility**.
 
 5. **List it in the plugin registry.** Add the `marmot-plugin` topic to the repository:
 
@@ -31,7 +41,7 @@ A starting point for a [Marmot](https://github.com/marmotdata/marmot) community 
    gh repo edit --add-topic marmot-plugin
    ```
 
-   The registry finds repositories with that topic, checks each release and lists it. Anyone can then install it with `marmot plugins install <owner>/<name>`.
+   The registry finds repositories with that topic, checks each release and lists it. Anyone can then install it with `marmot plugins install <owner>/<name>`. `marmot plugins status <owner>/<name>` shows the registry's result for each release.
 
 ## What is in it
 
