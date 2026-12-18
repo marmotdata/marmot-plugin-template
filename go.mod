@@ -2,7 +2,7 @@ module github.com/marmotdata/marmot-plugin-template
 
 go 1.26.5
 
-require github.com/marmotdata/plugin-sdk v0.0.0-20261217143458-30e17fd12a7e
+require github.com/marmotdata/plugin-sdk v0.1.0
 
 require (
 	cloud.google.com/go/compute/metadata v0.9.0 // indirect
