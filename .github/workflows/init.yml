@@ -2,7 +2,7 @@ name: Set up the plugin
 
 # Runs once, on the first push to a repository made from this template: it names the plugin after the repository (marmot-plugin-<name>), rewrites the module path, manifest and licence to match, commits that and turns itself off. Name the repository marmot-plugin-<name> before creating it, or rename it and run this workflow again from the Actions tab.
 #
-# GitHub does not let a workflow's own token change files under .github/workflows, so this workflow turns itself off rather than deleting itself; delete this file once it has run.
+# GitHub does not let a workflow's own token change files under .github/workflows, so this workflow turns itself off rather than deleting itself. Once it has run it does nothing, so keeping the file is harmless.
 
 on:
   push:

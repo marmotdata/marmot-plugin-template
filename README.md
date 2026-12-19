@@ -6,7 +6,7 @@ A starting point for a [Marmot](https://github.com/marmotdata/marmot) community 
 
 [Create a community plugin](https://marmotdata.io/docs/Develop/create-community-plugin) walks through these steps in full, and the [plugin manifest reference](https://marmotdata.io/docs/Develop/plugin-manifest-reference) lists every permission `marmot-plugin.yaml` can declare.
 
-1. **Create your repository from this template.** Select **Use this template**, and name the repository `marmot-plugin-<name>` in lower case, such as `marmot-plugin-snowflake`. Make it public. On the first push, the **Set up the plugin** workflow names the plugin after the repository, rewrites the module path, the manifest and the licence, and turns itself off; delete `.github/workflows/init.yml` afterwards.
+1. **Create your repository from this template.** Select **Use this template**, and name the repository `marmot-plugin-<name>` in lower case, such as `marmot-plugin-snowflake`. Make it public. On the first push, the **Set up the plugin** workflow names the plugin after the repository, rewrites the module path, the manifest and the licence, and turns itself off. Then pull its commit.
 
 2. **Write discovery.** Put your connector's settings in `Config` and its discovery in `Discover` in `source.go`. Make every connection with `pluginsdk.HTTPClient(ctx)`, or `pluginsdk.Dialer(ctx)` for other protocols, so the plugin works when Marmot runs it in its sandbox.
 
